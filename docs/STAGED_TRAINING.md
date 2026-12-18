@@ -1,0 +1,7 @@
+# Staged H1 training
+
+`bash validate_staged.sh` exercises the five recovered stages in sequence on synthetic model inputs. The original capacity-control search, hard-routed expert installer, pointwise residual installer, factorized capture, GRU suffix, attention residual and DeepSets branch are used. The F-cap representation is captured from the actual trained parent, not randomly generated. Frozen CE and GRU parameters are checked after their respective residual stages. No checkpoint or dataset is required or written.
+
+This is a smoke exercise with three optimizer steps per stage, not a benchmark replication. Synthetic fixture sizes, seeds and initialization order are not the historical schedule. The historical protocol used separate training schedules and validation windows. Those launchers are not shipped here because they depend on original run manifests. The retained May 2025–May 2026 tournament has its own evaluation window, so the synthetic fixture should not be treated as its training split. Full dataset-driven training, seed aggregation and benchmark identity remain to be verified.
+
+`PREPROCESSING_CLI_INDEX.csv` indexes argument definitions extracted statically from the recovered preprocessing sources. Default expressions are source expressions, not evaluated paths. The index is not a verified data dependency graph. See RECONSTRUCTION.md for external data requirements and limitations.

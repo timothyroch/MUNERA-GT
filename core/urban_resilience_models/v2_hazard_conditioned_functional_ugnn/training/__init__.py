@@ -1,0 +1,96 @@
+"""Training-ready public surface for present_prediction_v0."""
+
+from .ablations import (
+    PresentPredictionExperimentSpec,
+    TOPOLOGY_VARIANTS,
+    build_topology_ablation_matrix,
+)
+from .checkpoint import (
+    CHECKPOINT_SCHEMA_VERSION,
+    SUPPORTED_CHECKPOINT_SCHEMA_VERSIONS,
+    canonical_identity_fingerprint,
+    capture_rng_state,
+    checkpoint_resume_state,
+    load_training_checkpoint,
+    restore_rng_state,
+    save_training_checkpoint,
+)
+from .engine import (
+    ENGINE_SCHEMA_VERSION,
+    MONITOR_MODES,
+    BatchUpdateResult,
+    EarlyStoppingState,
+    EpochMetricFunction,
+    EpochMetricInputs,
+    EpochResult,
+    FitEpochRecord,
+    FitResult,
+    evaluate_epoch,
+    fit,
+    run_optimizer_batch,
+    train_epoch,
+    update_early_stopping_state,
+    validate_optimizer_parameter_coverage,
+)
+from .losses import (
+    SUPPORTED_LOSSES,
+    compute_masked_supervised_loss,
+)
+from .metrics import (
+    DEFAULT_NDCG_K,
+    DEFAULT_TOP_FRACTION,
+    graph_month_ranking_metrics,
+    ndcg_at_k,
+    regression_metrics,
+    spearman_correlation,
+    stage04_epoch_metrics,
+    top_fraction_overlap,
+)
+from .step import (
+    TrainingStepResult,
+    build_run_metadata,
+    run_training_step,
+)
+
+
+__all__ = (
+    "PresentPredictionExperimentSpec",
+    "TOPOLOGY_VARIANTS",
+    "build_topology_ablation_matrix",
+    "CHECKPOINT_SCHEMA_VERSION",
+    "SUPPORTED_CHECKPOINT_SCHEMA_VERSIONS",
+    "canonical_identity_fingerprint",
+    "capture_rng_state",
+    "restore_rng_state",
+    "save_training_checkpoint",
+    "load_training_checkpoint",
+    "checkpoint_resume_state",
+    "ENGINE_SCHEMA_VERSION",
+    "MONITOR_MODES",
+    "EpochMetricFunction",
+    "EpochMetricInputs",
+    "BatchUpdateResult",
+    "EpochResult",
+    "EarlyStoppingState",
+    "FitEpochRecord",
+    "FitResult",
+    "validate_optimizer_parameter_coverage",
+    "run_optimizer_batch",
+    "train_epoch",
+    "evaluate_epoch",
+    "update_early_stopping_state",
+    "fit",
+    "SUPPORTED_LOSSES",
+    "compute_masked_supervised_loss",
+    "DEFAULT_NDCG_K",
+    "DEFAULT_TOP_FRACTION",
+    "regression_metrics",
+    "spearman_correlation",
+    "ndcg_at_k",
+    "top_fraction_overlap",
+    "graph_month_ranking_metrics",
+    "stage04_epoch_metrics",
+    "TrainingStepResult",
+    "build_run_metadata",
+    "run_training_step",
+)

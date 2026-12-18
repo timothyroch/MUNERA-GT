@@ -1,0 +1,127 @@
+[
+  {
+    "canonical": "benchmark/original_a3_tabular_feature_parity.py",
+    "alias": "preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py",
+    "sha256": "8ce01cda1be52f8a18beaadce6ec7a3d82286bcfd75ffe27410836518baca43f"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/batch_collators.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/feature_builders.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/datasets.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/graph_loaders.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/benchmark_adapters.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/hazard/scenario_encoder.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/training/evaluation.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/training/trainer.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/training/callbacks.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/hazard_conditioned_fusion.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/node_type_experts.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/film_conditioning.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/gated_fusion.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/uncertainty_fusion.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/diagnostics.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/component_attribution.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/fusion/component_registry.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/relations/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/tests/test_hazard_encoder.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/tests/test_functional_message_passing.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/tests/test_memory_encoder.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/tests/test_prediction_shapes.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/data/__init__.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/functional_message_passing/ablations.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "canonical": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/rank_correction/strict_monotonic_calibrator.py",
+    "alias": "core/urban_resilience_models/v2_hazard_conditioned_functional_ugnn/rank_correction/strict_monotonic_calibrator_stage05o.py",
+    "sha256": "41e32a326926d2241133025e05b140a19ffbb7c9f4eb265d7adc62e1aeea9d93"
+  }
+]

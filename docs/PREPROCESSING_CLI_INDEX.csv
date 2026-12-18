@@ -1,0 +1,598 @@
+script,argument,default_expression,required_expression,help_expression
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--start-month,parse_month(DEFAULT_START_MONTH),,
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--end-month,parse_month(DEFAULT_END_MONTH),,
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--bbox,DEFAULT_BBOX,,'Geographic subset (default: 46 -74.5 45 -73).'
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--output-root,DEFAULT_OUTPUT_ROOT,,'Output root (default: data/era5_land/raw/arco next to this script).'
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--max-attempts,4,,'Maximum attempts for remote open/load operations (default: 4).'
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--overwrite,,,'Replace existing monthly files instead of validating and skipping them.'
+preprocessing/data/external/era5_land/01_download_era5_land_arco.py,--dry-run,,,'Print the download plan without requiring credentials or dependencies.'
+preprocessing/data/external/era5_land/02_inspect_era5_land_arco.py,--raw-root,DEFAULT_RAW_ROOT,,
+preprocessing/data/external/era5_land/02_inspect_era5_land_arco.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/era5_land/02_inspect_era5_land_arco.py,--start-month,parse_month(DEFAULT_START_MONTH),,
+preprocessing/data/external/era5_land/02_inspect_era5_land_arco.py,--end-month,parse_month(DEFAULT_END_MONTH),,
+preprocessing/data/external/era5_land/02_inspect_era5_land_arco.py,--skip-checksums,,,'Skip SHA-256 recomputation for a faster audit.'
+preprocessing/data/external/era5_land/03_prepare_era5_land.py,--raw-root,DEFAULT_RAW_ROOT,,
+preprocessing/data/external/era5_land/03_prepare_era5_land.py,--inspection-report,DEFAULT_INSPECTION_REPORT,,
+preprocessing/data/external/era5_land/03_prepare_era5_land.py,--processed-dir,DEFAULT_PROCESSED_DIR,,
+preprocessing/data/external/era5_land/03_prepare_era5_land.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/era5_land/04_attach_era5_land_to_tracts.py,--forecast-grid,DEFAULT_FORECAST_GRID,,
+preprocessing/data/external/era5_land/04_attach_era5_land_to_tracts.py,--preparation-audit,DEFAULT_PREPARATION_AUDIT,,
+preprocessing/data/external/era5_land/04_attach_era5_land_to_tracts.py,--feature-schema,DEFAULT_FEATURE_SCHEMA,,
+preprocessing/data/external/era5_land/04_attach_era5_land_to_tracts.py,--tract-geometries,DEFAULT_TRACT_GEOMETRIES,,
+preprocessing/data/external/era5_land/04_attach_era5_land_to_tracts.py,--processed-dir,DEFAULT_PROCESSED_DIR,,
+preprocessing/data/external/era5_land/04_attach_era5_land_to_tracts.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--start-month,parse_month(DEFAULT_START_MONTH),,"f'First source month, YYYY-MM (default: {DEFAULT_START_MONTH}).'"
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--end-month,parse_month(DEFAULT_END_MONTH),,"f'Last source month, YYYY-MM (default: {DEFAULT_END_MONTH}).'"
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--raw-root,DEFAULT_RAW_ROOT,,f'Output root (default: {DEFAULT_RAW_ROOT}).'
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--workers,3,,'Concurrent CDS requests (default: 3; use 1 if CDS throttles).'
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--max-attempts,5,,'Maximum attempts per request (default: 5).'
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--force,,,'Redownload files even when an existing file validates.'
+preprocessing/data/external/era5_land/05_download_era5_land_cds_supplement.py,--dry-run,,,'Print the request plan without contacting CDS.'
+preprocessing/data/external/era5_land/06_inspect_era5_land_cds_supplement.py,--raw-root,DEFAULT_RAW_ROOT,,
+preprocessing/data/external/era5_land/06_inspect_era5_land_cds_supplement.py,--boundary-root,DEFAULT_BOUNDARY_ROOT,,
+preprocessing/data/external/era5_land/06_inspect_era5_land_cds_supplement.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/era5_land/06_inspect_era5_land_cds_supplement.py,--start-month,parse_month(DEFAULT_START_MONTH),,
+preprocessing/data/external/era5_land/06_inspect_era5_land_cds_supplement.py,--end-month,parse_month(DEFAULT_END_MONTH),,
+preprocessing/data/external/era5_land/06_inspect_era5_land_cds_supplement.py,--skip-checksums,,,'Skip SHA-256 recomputation for a faster development audit.'
+preprocessing/data/external/era5_land/07_prepare_era5_land_cds_supplement.py,--raw-root,DEFAULT_RAW_ROOT,,
+preprocessing/data/external/era5_land/07_prepare_era5_land_cds_supplement.py,--boundary-root,DEFAULT_BOUNDARY_ROOT,,
+preprocessing/data/external/era5_land/07_prepare_era5_land_cds_supplement.py,--inspection-report,DEFAULT_INSPECTION_REPORT,,
+preprocessing/data/external/era5_land/07_prepare_era5_land_cds_supplement.py,--processed-dir,DEFAULT_PROCESSED_DIR,,
+preprocessing/data/external/era5_land/07_prepare_era5_land_cds_supplement.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--arco-monthly,DEFAULT_ARCO_MONTHLY,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--arco-forecast,DEFAULT_ARCO_FORECAST,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--arco-audit,DEFAULT_ARCO_AUDIT,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--arco-schema,DEFAULT_ARCO_SCHEMA,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--cds-monthly,DEFAULT_CDS_MONTHLY,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--cds-forecast,DEFAULT_CDS_FORECAST,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--cds-audit,DEFAULT_CDS_AUDIT,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--cds-schema,DEFAULT_CDS_SCHEMA,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--output-monthly,DEFAULT_COMPLETE_MONTHLY,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--output-forecast,DEFAULT_COMPLETE_FORECAST,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--output-audit,DEFAULT_COMPLETE_AUDIT,,
+preprocessing/data/external/era5_land/08_build_era5_land_complete.py,--output-schema,DEFAULT_COMPLETE_SCHEMA,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--forecast-grid,DEFAULT_COMPLETE_FORECAST_GRID,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--complete-build-audit,DEFAULT_COMPLETE_BUILD_AUDIT,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--complete-feature-schema,DEFAULT_COMPLETE_FEATURE_SCHEMA,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--tract-geometries,DEFAULT_TRACT_GEOMETRIES,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--frozen-weights,DEFAULT_FROZEN_WEIGHTS,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--historical-arco-attached,DEFAULT_HISTORICAL_ARCO_ATTACHED,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--historical-attachment-audit,DEFAULT_HISTORICAL_ATTACHMENT_AUDIT,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--output-attached,DEFAULT_OUTPUT_ATTACHED,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--output-audit,DEFAULT_OUTPUT_AUDIT,,
+preprocessing/data/external/era5_land/09_attach_era5_land_complete_to_tracts.py,--output-schema,DEFAULT_OUTPUT_SCHEMA,,
+preprocessing/data/external/montreal_wastewater_overflows/01_inspect_overflow_inputs.py,--input,,True,'A CSV file or a directory containing annual overflow CSV files.'
+preprocessing/data/external/montreal_wastewater_overflows/01_inspect_overflow_inputs.py,--output-dir,,True,'Directory in which the single consolidated audit CSV will be written.'
+preprocessing/data/external/montreal_wastewater_overflows/01_inspect_overflow_inputs.py,--recursive,,,'Search recursively when --input is a directory.'
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--annual-csv,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--spatial-inventory-csv,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--trop-plein-geojson,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--emissary-geojson,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--benchmark-table,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--tract-geometries,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--benchmark-id-column,'zone_id',,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--geometry-id-column,'unit_id',,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--expected-tract-count,540,,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts.py,--output-dir,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--annual-csv,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--spatial-inventory-csv,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--trop-plein-geojson,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--emissary-geojson,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--benchmark-table,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--tract-geometries,,True,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--benchmark-id-column,'zone_id',,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--geometry-id-column,'unit_id',,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--expected-tract-count,540,,
+preprocessing/data/external/montreal_wastewater_overflows/02_link_overflow_sites_to_tracts_v2_1.py,--output-dir,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--annual-csv,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--existing-site-mapping,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--site-location-overrides,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--benchmark-table,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--tract-geometries,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--benchmark-id-column,'zone_id',,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--geometry-id-column,'unit_id',,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--expected-tract-count,540,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--expected-site-count,None,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--expected-active-site-count,None,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--minimum-duration-coverage,1.0,,'Minimum fraction of annual overflow duration that must be spatially assigned.'
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--maximum-active-unresolved-sites,0,,'Maximum number of active sites allowed to remain unresolved.'
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--require-all-sites,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--allow-ready-overrides,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--write-override-template,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations.py,--output-dir,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--annual-csv,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--existing-site-mapping,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--site-location-overrides,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--benchmark-table,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--tract-geometries,,True,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--benchmark-id-column,'zone_id',,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--geometry-id-column,'unit_id',,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--expected-tract-count,540,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--expected-site-count,None,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--expected-active-site-count,None,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--minimum-duration-coverage,1.0,,'Minimum fraction of annual overflow duration that must be spatially assigned.'
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--maximum-active-unresolved-sites,0,,'Maximum number of active sites allowed to remain unresolved.'
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--require-all-sites,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--allow-ready-overrides,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--write-override-template,,,
+preprocessing/data/external/montreal_wastewater_overflows/03_resolve_remaining_site_locations_v3_2.py,--output-dir,,True,
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--annual-dir,,True,'Directory containing the 2013-2025 annual overflow files.'
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--benchmark-root,None,,'Benchmark output root searched recursively for a table containing the benchmark month sequence.'
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--benchmark-period-table,None,,'Optional explicit CSV/Parquet table containing the benchmark period.'
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--benchmark-start-month,None,,'Manual benchmark start month YYYY-MM; must be paired with end month.'
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--benchmark-end-month,None,,'Manual benchmark end month YYYY-MM; must be paired with start month.'
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--expected-benchmark-month-count,53,,
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--output-dir,,True,
+preprocessing/data/external/montreal_wastewater_overflows/04_inspect_historical_overflow_inputs.py,--allow-unexpected-files,,,'Do not block readiness when extra CSV/XLS files are present.'
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--annual-dir,Path('data/external/montreal_wastewater_overflows/raw/annual'),,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--resolved-site-mapping,Path('data/external/montreal_wastewater_overflows/outputs/site_location_resolution/overflow_site_mapping_resolved.csv'),,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--zone-table,Path('urban_graph_benchmark/outputs/mtl_311_water_v0/datasets/tract_static_features.parquet'),,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--zone-id-column,'zone_id',,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--start-month,'2013-01',,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--end-month,'2025-12',,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--expected-zone-count,540,,
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--minimum-overall-spatial-duration-coverage,0.0,,'Optional blocking threshold. A value of 0 keeps unresolved history explicit through coverage masks without blocking the build.'
+preprocessing/data/external/montreal_wastewater_overflows/05_build_historical_wastewater_memory.py,--output-dir,Path('data/external/montreal_wastewater_overflows/outputs/historical_memory'),,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--daily,DEFAULT_DAILY,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--memory,DEFAULT_MEMORY,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--build-audit,DEFAULT_BUILD_AUDIT,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--site-resolution,DEFAULT_SITE_RESOLUTION,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--unresolved-sites,DEFAULT_UNRESOLVED_SITES,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--rejected-rows,DEFAULT_REJECTED_ROWS,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--upstream-builder,DEFAULT_UPSTREAM_BUILDER,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--frozen-tracts,DEFAULT_FROZEN_TRACTS,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--minimum-overall-spatial-duration-coverage,DEFAULT_MINIMUM_OVERALL_SPATIAL_DURATION_COVERAGE,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--allow-unsealed-inputs,,,'Allow validation to continue when an input hash differs from the sealed v5.1.1 release. Use only after intentional re-sealing.'
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--output-audit,DEFAULT_OUTPUT_AUDIT,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--output-stats,DEFAULT_OUTPUT_STATS,,
+preprocessing/data/external/montreal_wastewater_overflows/06_validate_v22_overflow_source.py,--output-schema,DEFAULT_OUTPUT_SCHEMA,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--source-panel,DEFAULT_SOURCE_PANEL,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--validation-audit,DEFAULT_VALIDATION_AUDIT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--source-schema,DEFAULT_SOURCE_SCHEMA,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--variable-stats,DEFAULT_VARIABLE_STATS,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--validator-script,DEFAULT_VALIDATOR_SCRIPT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--cohort,DEFAULT_COHORT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--canonical-output,DEFAULT_CANONICAL_OUTPUT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--extended-output,DEFAULT_EXTENDED_OUTPUT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--audit-output,DEFAULT_AUDIT_OUTPUT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--schema-output,DEFAULT_SCHEMA_OUTPUT,,
+preprocessing/data/external/montreal_wastewater_overflows/07_prepare_v22_overflow_history.py,--skip-fixed-seal-hash-check,,,'Verify internal Stage 06 provenance but do not require the exact frozen July 2026 file hashes. Intended only for a deliberately resealed source release.'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--index,DEFAULT_INDEX_PATH,,f'NHN work-unit index Shapefile. Default: {DEFAULT_INDEX_PATH}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--stage4-audit,DEFAULT_STAGE4_AUDIT,,f'Stage 4 hydrological DEM audit. Default: {DEFAULT_STAGE4_AUDIT}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--benchmark-path,None,,"'Optional canonical benchmark table override. By default, read the path from the Stage 4 audit.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--geometry-path,None,,"'Optional canonical tract geometry override. By default, read the path from the Stage 4 audit.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--benchmark-id-column,None,,"'Optional benchmark identifier-column override. By default, read it from the Stage 4 audit.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--geometry-id-column,None,,"'Optional geometry identifier-column override. By default, read it from the Stage 4 audit.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--buffer-m,None,,"'Optional domain-buffer override. By default, use the Stage 4 audit parameter.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--expected-zone-count,DEFAULT_EXPECTED_ZONE_COUNT,,f'Expected benchmark zone count. Default: {DEFAULT_EXPECTED_ZONE_COUNT}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--work-unit-id-column,None,,'Explicit NHN work-unit identifier column. Omit to use strict schema inference.'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--minimum-intersection-area-m2,DEFAULT_MINIMUM_INTERSECTION_AREA_M2,,f'Minimum positive overlap area needed to select a work unit. Default: {DEFAULT_MINIMUM_INTERSECTION_AREA_M2}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--fgdb-directory-url,DEFAULT_FGDB_DIRECTORY_URL,,f'Official English NHN FGDB directory used for exact package resolution. Default: {DEFAULT_FGDB_DIRECTORY_URL}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--allow-unresolved-packages,,,'Write spatial-selection outputs even when an exact official FGDB archive cannot be resolved. The default is fail-closed.'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--skip-directory-resolution,,,'Do not inspect the online FGDB directory. Package rows will remain unresolved and the default run will fail closed.'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--http-timeout-seconds,DEFAULT_HTTP_TIMEOUT_SECONDS,,f'HTTP timeout. Default: {DEFAULT_HTTP_TIMEOUT_SECONDS}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--max-directory-pages,DEFAULT_MAX_DIRECTORY_PAGES,,f'Maximum number of directory-listing pages fetched while resolving packages. Default: {DEFAULT_MAX_DIRECTORY_PAGES}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--max-directory-depth,DEFAULT_MAX_DIRECTORY_DEPTH,,f'Maximum recursive directory depth during package resolution. Default: {DEFAULT_MAX_DIRECTORY_DEPTH}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Output directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--user-agent,f'VILLE_AI-NHN-work-unit-selector/{SCRIPT_VERSION} (+research data acquisition)',,'HTTP User-Agent used for optional directory inspection.'
+preprocessing/data/external/nrcan_nhn_montreal_water/01_select_nhn_work_units.py,--overwrite,,,'Replace existing outputs.'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--manifest,DEFAULT_MANIFEST,,f'FGDB download manifest. Default: {DEFAULT_MANIFEST}'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Audit and inventory directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--timeout-seconds,DEFAULT_TIMEOUT_SECONDS,,f'HTTP timeout. Default: {DEFAULT_TIMEOUT_SECONDS}'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--chunk-size-bytes,DEFAULT_CHUNK_SIZE_BYTES,,f'Streaming download chunk size. Default: {DEFAULT_CHUNK_SIZE_BYTES}'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--max-zip-members,DEFAULT_MAX_ZIP_MEMBERS,,"f'Maximum permitted number of ZIP members. Default: {DEFAULT_MAX_ZIP_MEMBERS:,}'"
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--max-uncompressed-bytes,DEFAULT_MAX_UNCOMPRESSED_BYTES,,"f'Maximum permitted total uncompressed size per archive. Default: {DEFAULT_MAX_UNCOMPRESSED_BYTES:,}'"
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--max-member-compression-ratio,DEFAULT_MAX_MEMBER_COMPRESSION_RATIO,,f'Maximum permitted uncompressed/compressed ratio for one member. Default: {DEFAULT_MAX_MEMBER_COMPRESSION_RATIO}'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--user-agent,f'VILLE_AI-NHN-FGDB-acquisition/{SCRIPT_VERSION} (+research data acquisition)',,'HTTP User-Agent.'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--no-resume,,,'Discard any partial download rather than attempting HTTP Range resume.'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--skip-head,,,'Skip the optional HTTP HEAD metadata request.'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--overwrite-download,,,'Redownload archives even when a valid local ZIP already exists.'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--overwrite-extraction,,,'Replace already extracted package directories.'
+preprocessing/data/external/nrcan_nhn_montreal_water/02_acquire_nhn_fgdb.py,--overwrite-outputs,,,"'Replace the acquisition audit, report, and inventory.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--acquisition-audit,DEFAULT_ACQUISITION_AUDIT,,f'Validated Stage 2 acquisition audit. Default: {DEFAULT_ACQUISITION_AUDIT}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--layer-inventory,DEFAULT_LAYER_INVENTORY,,f'Stage 2 FGDB layer inventory. Default: {DEFAULT_LAYER_INVENTORY}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--stage4-audit,DEFAULT_STAGE4_AUDIT,,f'Hydrological DEM build audit used to reconstruct the exact study domain. Default: {DEFAULT_STAGE4_AUDIT}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--benchmark-path,None,,"'Optional canonical benchmark-table override. By default, use the path recorded by Stage 4.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--geometry-path,None,,"'Optional canonical tract-geometry override. By default, use the path recorded by Stage 4.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--benchmark-id-column,None,,'Optional benchmark identifier-column override.'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--geometry-id-column,None,,'Optional tract-geometry identifier-column override.'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--buffer-m,None,,"'Optional study-domain buffer override. By default, use the Stage 4 audit value.'"
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--expected-zone-count,DEFAULT_EXPECTED_ZONE_COUNT,,f'Expected number of canonical benchmark zones. Default: {DEFAULT_EXPECTED_ZONE_COUNT}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--water-layer,DEFAULT_WATER_LAYER,,f'Primary NHN waterbody layer. Default: {DEFAULT_WATER_LAYER}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--island-layer,DEFAULT_ISLAND_LAYER,,f'NHN island correction layer. Default: {DEFAULT_ISLAND_LAYER}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--area-tolerance-m2,DEFAULT_AREA_TOLERANCE_M2,,f'Absolute tolerance for area-conservation validations. Default: {DEFAULT_AREA_TOLERANCE_M2}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--minimum-output-area-m2,DEFAULT_MINIMUM_OUTPUT_AREA_M2,,f'Discard polygon fragments smaller than this threshold after clipping and subtraction. Default: {DEFAULT_MINIMUM_OUTPUT_AREA_M2}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Output directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/nrcan_nhn_montreal_water/03_prepare_montreal_water_polygons.py,--overwrite,,,'Replace existing preparation outputs.'
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--lidar-csv,DEFAULT_LIDAR_CSV,,
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--lidar-geojson,DEFAULT_LIDAR_GEOJSON,,
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--lidar-guide,DEFAULT_LIDAR_GUIDE,,
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--inspq-gdb,DEFAULT_INSPQ_GDB,,
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--inspq-metadata,DEFAULT_INSPQ_METADATA,,
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--sample-rows,5,,'Maximum sample rows read from each FileGDB layer. Default: 5.'
+preprocessing/data/external/quebec_canopy/01_inspect_canopy_inputs.py,--max-sample-values,20,,'Maximum unique sample values retained per field. Default: 20.'
+preprocessing/data/external/quebec_canopy/02_select_mhc_tiles.py,--lidar-geojson,DEFAULT_LIDAR_GEOJSON,,f'MRNF tile catalogue. Default: {DEFAULT_LIDAR_GEOJSON}'
+preprocessing/data/external/quebec_canopy/02_select_mhc_tiles.py,--tracts,DEFAULT_TRACTS,,f'Québec tract spatial frame. Default: {DEFAULT_TRACTS}'
+preprocessing/data/external/quebec_canopy/02_select_mhc_tiles.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Selection output directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/quebec_canopy/02_select_mhc_tiles.py,--raster-dir,DEFAULT_RASTER_DIR,,f'Expected local destination used in the manifest. The directory is not created and no files are downloaded. Default: {DEFAULT_RASTER_DIR}'
+preprocessing/data/external/quebec_canopy/02_select_mhc_tiles.py,--analysis-crs,DEFAULT_ANALYSIS_CRS,,f'Projected CRS used for intersections and metric areas. Default: {DEFAULT_ANALYSIS_CRS}.'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--benchmark-table,DEFAULT_BENCHMARK_TABLE,,f'Benchmark static table. Default: {DEFAULT_BENCHMARK_TABLE}'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--province-manifest,DEFAULT_PROVINCE_MANIFEST,,f'Province-wide selected tile manifest. Default: {DEFAULT_PROVINCE_MANIFEST}'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--province-crosswalk,DEFAULT_PROVINCE_CROSSWALK,,f'Province-wide tract/tile crosswalk. Default: {DEFAULT_PROVINCE_CROSSWALK}'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--province-coverage,DEFAULT_PROVINCE_COVERAGE,,f'Province-wide tract coverage table. Default: {DEFAULT_PROVINCE_COVERAGE}'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Montréal selection output directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--temporary-raster-dir,DEFAULT_TEMPORARY_RASTER_DIR,,f'Temporary one-tile processing cache recorded in the manifest. Default: {DEFAULT_TEMPORARY_RASTER_DIR}'
+preprocessing/data/external/quebec_canopy/02b_select_montreal_mhc_tiles.py,--expected-tract-count,EXPECTED_BENCHMARK_TRACTS,,f'Expected number of unique benchmark tracts. Default: {EXPECTED_BENCHMARK_TRACTS}.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--manifest,DEFAULT_MANIFEST,,f'Stage-2 selection manifest. Default: {DEFAULT_MANIFEST}'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--report-dir,DEFAULT_REPORT_DIR,,f'Directory for download reports. Default: {DEFAULT_REPORT_DIR}'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--download-dir,None,,"""Optional destination override. When omitted, each manifest row's expected_local_path is used."""
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--start-order,1,,'First selection_order to process. Default: 1.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--limit,None,,'Optional maximum number of manifest rows to process.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--force,,,'Redownload tiles even when the final file already exists. The existing final file remains in place until the replacement passes validation.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--no-resume,,,'Discard an existing .part file and restart that download.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--dry-run,,,'Validate the manifest and write planned records without HTTP calls.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--fail-fast,,,'Stop after the first failed tile. Reports are still written.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--max-retries,5,,'HTTP retry count for transient failures. Default: 5.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--backoff-factor,1.0,,'Exponential HTTP retry backoff factor. Default: 1.0.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--connect-timeout-seconds,30.0,,'HTTP connection timeout. Default: 30 seconds.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--read-timeout-seconds,120.0,,'HTTP socket-read timeout. Default: 120 seconds.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--chunk-size-mib,8.0,,'Streaming write chunk size in MiB. Default: 8.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--expected-resolution-m,1.0,,'Expected MHC pixel size in metres. Default: 1.0.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--resolution-tolerance-m,0.01,,'Absolute pixel-size tolerance in metres. Default: 0.01.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--minimum-file-bytes,1024,,'Reject completed files smaller than this size. Default: 1024.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--user-agent,DEFAULT_USER_AGENT,,'HTTP User-Agent header.'
+preprocessing/data/external/quebec_canopy/03_download_selected_mhc_tiles.py,--quiet,,,'Suppress per-tile progress messages.'
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--manifest,DEFAULT_MANIFEST,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--crosswalk,DEFAULT_CROSSWALK,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--coverage,DEFAULT_COVERAGE,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--benchmark-table,DEFAULT_BENCHMARK,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--tract-frame,DEFAULT_TRACT_FRAME,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--processing-dir,DEFAULT_PROCESSING_DIR,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--temporary-raster-dir,None,,"'Override manifest temporary_local_path values. By default, the manifest paths are used.'"
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--expected-tract-count,EXPECTED_BENCHMARK_TRACTS,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--start-order,1,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--limit,None,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--force,,,'Reprocess selected tiles even when completed checkpoints exist.'
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--keep-rasters,,,'Debug-only override. Retain processed GeoTIFFs instead of deleting them. The default storage contract deletes them.'
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--no-resume,,,'Discard any partial download and restart the current tile.'
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--dry-run,,,'Validate inputs and write a plan without downloading rasters.'
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--fail-fast,,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--max-retries,5,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--backoff-factor,1.0,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--connect-timeout-seconds,30.0,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--read-timeout-seconds,180.0,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--chunk-size-mib,8.0,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--expected-resolution-m,1.0,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--resolution-tolerance-m,0.01,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--minimum-file-bytes,1024,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--negative-tolerance-m,-1e-06,,'Finite source pixels below this value are excluded from valid MHC statistics and counted as negative values. Default: -1e-6.'
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--user-agent,DEFAULT_USER_AGENT,,
+preprocessing/data/external/quebec_canopy/03_process_montreal_mhc_tiles_streaming.py,--quiet,,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--manifest,DEFAULT_MANIFEST,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--crosswalk,DEFAULT_CROSSWALK,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--coverage,DEFAULT_COVERAGE,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--benchmark-table,DEFAULT_BENCHMARK,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--tract-frame,DEFAULT_TRACT_FRAME,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--inspq-gdb,DEFAULT_INSPQ_GDB,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--inspq-layer,DEFAULT_INSPQ_LAYER,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--gridcode-field,'gridcode',,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--gridcode-value,1,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--processing-dir,DEFAULT_PROCESSING_DIR,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--temporary-raster-dir,None,,"'Override manifest temporary_local_path values. By default, the Montréal manifest paths are used.'"
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--expected-tract-count,EXPECTED_BENCHMARK_TRACTS,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--start-order,1,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--limit,None,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--force,,,'Reprocess selected tiles even when corrected checkpoints exist.'
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--keep-rasters,,,'Debug-only override retaining processed MHC GeoTIFFs.'
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--no-resume,,,'Discard a partial download and restart the current tile.'
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--dry-run,,,'Validate all non-raster inputs and write a plan without downloading.'
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--fail-fast,,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--max-retries,5,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--backoff-factor,1.0,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--connect-timeout-seconds,30.0,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--read-timeout-seconds,180.0,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--chunk-size-mib,8.0,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--expected-resolution-m,1.0,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--resolution-tolerance-m,0.01,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--minimum-file-bytes,1024,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--negative-tolerance-m,-1e-06,,'Masked finite MHC values below this tolerance are invalid.'
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--height-warning-threshold-m,80.0,,'Masked canopy heights above this value are counted for audit but not removed. Default: 80 m.'
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--user-agent,DEFAULT_USER_AGENT,,
+preprocessing/data/external/quebec_canopy/03b_process_montreal_canopy_with_inspq_mask.py,--quiet,,,
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--input,DEFAULT_INPUT,,'Stage 3b INSPQ-masked canopy feature table.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--benchmark,DEFAULT_BENCHMARK,,'Benchmark table providing the authoritative 540-zone order.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--output-dir,DEFAULT_OUTPUT_DIR,,'Directory for final tables and audits.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--expected-tract-count,EXPECTED_TRACT_COUNT,,'Required number of benchmark tracts.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--excellent-coverage-threshold,0.99,,'Minimum valid masked-MHC coverage classified as excellent.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--high-coverage-threshold,0.95,,'Minimum valid masked-MHC coverage classified as high.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--reliable-coverage-threshold,0.9,,'Minimum coverage for height-derived features to be reliable.'
+preprocessing/data/external/quebec_canopy/04_finalize_montreal_canopy_features.py,--limited-coverage-threshold,0.75,,'Coverage below this threshold is classified as limited.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--benchmark-table,,True,"'Local benchmark table (Parquet, CSV, Feather, JSON, or JSONL).'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--tract-geometries,,True,"'Local census-tract geometry file (GeoParquet, GPKG, GeoJSON, SHP, or Feather).'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--lidar-source,,True,"'Local LiDAR source. Supply a tile-index file, a raster directory, or both by repeating --lidar-source.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--output-dir,,True,'Directory in which the single consolidated inspection CSV will be written.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--benchmark-id-column,None,,'Optional explicit benchmark tract identifier column.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--geometry-id-column,None,,'Optional explicit tract-geometry identifier column.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--tract-layer,None,,'Optional layer name when --tract-geometries is a multi-layer vector file.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--recursive,True,,'Recursively scan LiDAR directories (default: true).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/01_inspect_lidar_inputs.py,--raster-sample-size,256,,'Maximum sampled raster width and height used for approximate min/max inspection (default: 256).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--benchmark-table,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--tract-geometries,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--mnt-index,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--output-dir,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--benchmark-id-column,DEFAULT_BENCHMARK_ID,,f'Benchmark tract identifier column (default: {DEFAULT_BENCHMARK_ID}).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--geometry-id-column,DEFAULT_GEOMETRY_ID,,f'Geometry tract identifier column (default: {DEFAULT_GEOMETRY_ID}).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--tract-layer,None,,'Optional layer name when --tract-geometries is a multi-layer vector file.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--tile-layer,DEFAULT_TILE_LAYER,,f'MNT tile-index layer (default: {DEFAULT_TILE_LAYER}).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--minimum-coverage-fraction,DEFAULT_COVERAGE_THRESHOLD,,f'Minimum required coverage for every benchmark tract before downloading (default: {DEFAULT_COVERAGE_THRESHOLD}).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--download-workers,3,,'Number of concurrent downloads (default: 3).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--timeout-seconds,180,,'Per-request read timeout in seconds (default: 180).'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--plan-only,,,'Create the selection and coverage audit without downloading rasters.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/02_acquire_lidar_rasters.py,--overwrite,,,'Redownload files that already exist.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--benchmark-table,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--tract-geometries,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--mnt-directory,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--acquisition-audit,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--output-dir,,True,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--benchmark-id-column,'zone_id',,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--geometry-id-column,'unit_id',,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--tract-layer,None,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--chunk-size,2048,,'Core processing-window size in pixels. Default: 2048.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--spool-memory-limit-values,250000,,'Maximum values retained in RAM per tract/variable before spilling to a temporary float32 file. Default: 250000.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--minimum-elevation-coverage,0.99,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--minimum-slope-coverage,0.98,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--extreme-count,10,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--all-touched,False,,"'Rasterize tract pixels using all_touched. The default is False, so a pixel is assigned by its centre.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--recursive,True,,'Search the MNT directory recursively. Default: true.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/03_build_lidar_terrain_features.py,--overwrite,False,,'Replace existing final outputs. Default: false.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--benchmark-table,DEFAULT_BENCHMARK_TABLE,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--tract-geometries,DEFAULT_TRACT_GEOMETRIES,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--mnt-directory,DEFAULT_MNT_DIRECTORY,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--acquisition-audit,DEFAULT_ACQUISITION_AUDIT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--benchmark-id-column,'zone_id',,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--geometry-id-column,'unit_id',,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--routing-resolution-m,DEFAULT_ROUTING_RESOLUTION_M,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--buffer-m,DEFAULT_BUFFER_M,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--block-size,DEFAULT_BLOCK_SIZE,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--output-nodata,DEFAULT_OUTPUT_NODATA,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--expected-zone-count,DEFAULT_EXPECTED_ZONE_COUNT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--expected-raster-count,DEFAULT_EXPECTED_RASTER_COUNT,,'Set to 0 to disable the source-raster count check.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--minimum-tract-grid-coverage,DEFAULT_MINIMUM_TRACT_GRID_COVERAGE,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--max-conditioning-cells,DEFAULT_MAX_CONDITIONING_CELLS,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--conditioning-mode,DEFAULT_CONDITIONING_MODE,,"'auto uses selective mode when accepted Stage 04c artifacts exist, otherwise global mode.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--classification-audit,DEFAULT_CLASSIFICATION_AUDIT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--classification-components,DEFAULT_CLASSIFICATION_COMPONENTS,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--baseline-dir,DEFAULT_BASELINE_DIR,,'Immutable snapshot of the globally filled rasters and accepted classification contract used by selective mode.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--preserve-classes,"','.join(DEFAULT_PRESERVE_CLASSES)",,'Comma-separated Stage 04c classes whose complete parent basins must be restored to the raw DEM.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--skip-source-hashes,,,'Skip re-hashing the large source MNT files.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--skip-classification-hashes,,,'Skip Stage 04c input/output hash verification. This weakens the provenance contract and is not recommended.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--overwrite,,,'Replace current Stage 4 outputs intentionally.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04_build_hydrologic_dem.py,--dry-run,,,'Validate and print the planned mode without writing outputs.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--stage4-audit,DEFAULT_STAGE4_AUDIT,,f'Stage 4 audit JSON. Default: {DEFAULT_STAGE4_AUDIT}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--raw-dem,None,,"'Raw hydrological DEM. By default, read the path from the Stage 4 audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--conditioned-dem,None,,"'Conditioned hydrological DEM. By default, read the path from the Stage 4 audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--fill-depth,None,,"'Depression fill-depth raster. By default, read the path from the Stage 4 audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Diagnostic output directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--thresholds-m,"','.join((str(value) for value in DEFAULT_THRESHOLDS_M))",,"'Comma-separated fill-depth thresholds in metres. Default: ' + ','.join((str(value) for value in DEFAULT_THRESHOLDS_M))"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--component-threshold-m,DEFAULT_COMPONENT_THRESHOLD_M,,f'Minimum fill depth used to form connected diagnostic components. Default: {DEFAULT_COMPONENT_THRESHOLD_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--top-n,DEFAULT_TOP_N,,f'Number of largest components included in the report. Default: {DEFAULT_TOP_N}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--connectivity,DEFAULT_CONNECTIVITY,,f'Connected-component neighbourhood. Default: {DEFAULT_CONNECTIVITY}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--low-elevation-threshold-m,DEFAULT_LOW_ELEVATION_THRESHOLD_M,,f'Raw-elevation threshold used by the explicit water-like terrain heuristic. Default: {DEFAULT_LOW_ELEVATION_THRESHOLD_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--low-elevation-fraction-threshold,DEFAULT_LOW_ELEVATION_FRACTION_THRESHOLD,,f'Minimum component fraction at or below the low-elevation threshold required for the water-like terrain heuristic. Default: {DEFAULT_LOW_ELEVATION_FRACTION_THRESHOLD}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--water-polygons,None,,'Optional vector layer of water polygons. Supported through GeoPandas when supplied. The diagnostic remains fully functional without this input.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--water-layer,None,,'Optional layer name when --water-polygons points to a multi-layer file.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--extreme-fill-review-threshold-m,DEFAULT_EXTREME_FILL_REVIEW_THRESHOLD_M,,f'Threshold used only to flag that outlet review is required. Default: {DEFAULT_EXTREME_FILL_REVIEW_THRESHOLD_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--critical-fill-review-threshold-m,DEFAULT_CRITICAL_FILL_REVIEW_THRESHOLD_M,,f'Threshold used only to flag critical outlet review. Default: {DEFAULT_CRITICAL_FILL_REVIEW_THRESHOLD_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--fill-consistency-tolerance-m,DEFAULT_FILL_CONSISTENCY_TOLERANCE_M,,f'Maximum allowed absolute difference between conditioned - raw and the fill-depth raster. Default: {DEFAULT_FILL_CONSISTENCY_TOLERANCE_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--max-analysis-cells,DEFAULT_MAX_ANALYSIS_CELLS,,"f'Safety limit on raster cell count before allocating full diagnostic arrays. Default: {DEFAULT_MAX_ANALYSIS_CELLS:,}'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--skip-input-hash-verification,,,'Skip recomputing the three large raster hashes. Grid and content consistency checks are still performed.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04b_diagnose_hydrologic_dem_conditioning.py,--overwrite,,,'Replace existing diagnostic outputs.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--diagnostic-audit,DEFAULT_DIAGNOSTIC_AUDIT,,f'Stage 04b diagnostic JSON. Default: {DEFAULT_DIAGNOSTIC_AUDIT}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--components-csv,None,,"'Stage 04b component CSV. By default, read the path from the diagnostic audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--raw-dem,None,,"'Raw Stage 4 DEM. By default, read it from the diagnostic audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--conditioned-dem,None,,"'Conditioned Stage 4 DEM. By default, read it from the diagnostic audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--fill-depth,None,,"'Stage 4 fill-depth raster. By default, read it from the diagnostic audit.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--cuvette-polygons,DEFAULT_CUVETTE_POLYGONS,,f'Completed physical-cuvette polygon layer. Default: {DEFAULT_CUVETTE_POLYGONS}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--cuvette-layer,None,,'Optional layer name for a multi-layer cuvette source.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--skip-cuvette-overlap,,,'Run without the cuvette layer. This is recorded as missing classification evidence.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--water-polygons,None,,"'Optional official water-polygon layer. Supported formats include GeoParquet, GeoJSON, Shapefile, and GeoPackage.'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--water-layer,None,,'Optional layer name for a multi-layer water source.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--output-dir,DEFAULT_OUTPUT_DIR,,f'Output directory. Default: {DEFAULT_OUTPUT_DIR}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--basin-fill-tolerance-m,DEFAULT_BASIN_FILL_TOLERANCE_M,,f'Positive fill-depth tolerance defining complete parent basins. Default: {DEFAULT_BASIN_FILL_TOLERANCE_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--minimum-source-overlap-area-m2,DEFAULT_MIN_SOURCE_OVERLAP_AREA_M2,,f'Minimum intersection area required before a water or cuvette match can classify a component. Default: {DEFAULT_MIN_SOURCE_OVERLAP_AREA_M2}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--compact-source-overlap-area-m2,DEFAULT_COMPACT_SOURCE_OVERLAP_AREA_M2,,f'Minimum intersection area for the compact-feature exception. This exception also requires the strong compact overlap fraction. Default: {DEFAULT_COMPACT_SOURCE_OVERLAP_AREA_M2}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--compact-source-overlap-fraction,DEFAULT_COMPACT_SOURCE_OVERLAP_FRACTION,,f'Minimum deep-component or parent-basin overlap fraction for the compact-feature exception. Default: {DEFAULT_COMPACT_SOURCE_OVERLAP_FRACTION}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--water-overlap-fraction,DEFAULT_WATER_OVERLAP_FRACTION,,f'Minimum deep-component or parent-basin overlap fraction for a water-body classification. Default: {DEFAULT_WATER_OVERLAP_FRACTION}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--cuvette-overlap-fraction,DEFAULT_CUVETTE_OVERLAP_FRACTION,,f'Minimum deep-component or parent-basin overlap fraction for a mapped-cuvette classification. Default: {DEFAULT_CUVETTE_OVERLAP_FRACTION}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--major-area-m2,DEFAULT_MAJOR_AREA_M2,,f'Deep-component area threshold for a geometry-only major sink. Default: {DEFAULT_MAJOR_AREA_M2}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--major-max-fill-depth-m,DEFAULT_MAJOR_MAX_FILL_DEPTH_M,,f'Maximum fill-depth threshold for a geometry-only major sink. Default: {DEFAULT_MAJOR_MAX_FILL_DEPTH_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--major-fill-volume-m3,DEFAULT_MAJOR_FILL_VOLUME_M3,,f'Deep-component fill-volume threshold for a geometry-only major sink. Default: {DEFAULT_MAJOR_FILL_VOLUME_M3}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--high-confidence-overlap-fraction,DEFAULT_HIGH_CONFIDENCE_OVERLAP_FRACTION,,f'Overlap fraction at which a polygon-supported classification is marked high confidence. Default: {DEFAULT_HIGH_CONFIDENCE_OVERLAP_FRACTION}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--spill-tolerance-m,DEFAULT_SPILL_TOLERANCE_M,,f'Tolerance around the minimum exterior-ring elevation used to count estimated spill cells. Default: {DEFAULT_SPILL_TOLERANCE_M}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--top-n-report,DEFAULT_TOP_N_REPORT,,f'Number of largest components shown in the Markdown report. Default: {DEFAULT_TOP_N_REPORT}'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--max-analysis-cells,DEFAULT_MAX_ANALYSIS_CELLS,,"f'Safety limit before full raster arrays are allocated. Default: {DEFAULT_MAX_ANALYSIS_CELLS:,}'"
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--skip-input-hash-verification,,,'Skip recomputing Stage 04b raster and component-table hashes.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/04c_classify_major_hydrologic_sinks.py,--overwrite,,,'Replace existing Stage 04c outputs.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--stage4-audit,DEFAULT_STAGE4_AUDIT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--stage04b-audit,DEFAULT_STAGE04B_AUDIT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--stage04c-audit,DEFAULT_STAGE04C_AUDIT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--conditioned-dem,None,,'Override the conditioned DEM path recorded by Stage 4.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--preserved-basin-mask,None,,'Override the preserved-basin mask path recorded by Stage 4.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--equal-elevation-tolerance-m,DEFAULT_EQUAL_ELEVATION_TOLERANCE_M,,'Tolerance for treating neighbours as equal during flat routing. The default 0 uses exact float32 equality.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--descent-tolerance-m,DEFAULT_DESCENT_TOLERANCE_M,,'Minimum elevation drop required for strict D8 descent.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--max-routing-cells,DEFAULT_MAX_ROUTING_CELLS,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--block-size,DEFAULT_BLOCK_SIZE,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--top-terminal-count,DEFAULT_TOP_TERMINAL_COUNT,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--accept-reviewed-residual-sinks,,,'Explicitly record the completed manual acceptance of the residual Stage 04b/04c sinks. Required while upstream automated readiness flags remain conservative.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--skip-input-hashes,,,'Skip input SHA-256 verification. Not recommended.'
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--overwrite,,,
+preprocessing/data/external/quebec_lidar_montreal_terrain/05_compute_surface_flow_routing.py,--dry-run,,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--claudia-reference-table,DEFAULT_CLAUDIA_REFERENCE_TABLE,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--benchmark-table,DEFAULT_BENCHMARK_TABLE,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--tract-geometries,DEFAULT_TRACT_GEOMETRIES,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--output-dir,DEFAULT_OUTPUT_DIR,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--verification-table,[],,'Additional Claudia table whose unique tract set must equal the cohort.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--skip-default-verification-tables,,,'Use only explicitly supplied --verification-table paths.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--allow-missing-verification-tables,,,'Record missing verification tables instead of failing. Not recommended for release builds.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--expected-claudia-count,EXPECTED_CLAUDIA_TRACTS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--expected-universe-count,EXPECTED_BENCHMARK_TRACTS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/00_build_claudia_484_cohort.py,--expected-excluded-count,EXPECTED_EXCLUDED_TRACTS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--repo-root,'.',,'Repository root. Defaults to the current working directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--release-root,str(DEFAULT_RELEASE_ROOT),,'Unified release root relative to the repository.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--output-dir,str(DEFAULT_REGISTRY_DIR),,'Stage 1 registry output directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--stage0-audit,str(DEFAULT_STAGE0_AUDIT),,'Frozen Stage 0 cohort audit.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--scan-root,[],,"'Additional/override scan root. Repeat for multiple roots. When omitted, the script scans data/ and the frozen benchmark output root.'"
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--hash-mode,'sha256',,'Whether to hash every registered source artifact.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--max-geojson-bytes,50 * 1024 * 1024,,'Maximum GeoJSON size to inspect with GeoPandas.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01_build_dataset_registry.py,--strict,,,'Return nonzero when any artifact remains in REVIEW status.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--repo-root,'.',,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--registry-dir,str(REGISTRY_DIR),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--stage0-audit,str(STAGE0_AUDIT),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--stage1-audit,str(STAGE1_AUDIT),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--dataset-registry,str(DATASET_REGISTRY),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--feature-registry,str(FEATURE_REGISTRY),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--relation-registry,str(RELATION_REGISTRY),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--census-profile-dir,str(CENSUS_PROFILE_DIR),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/01b_curate_authoritative_registry.py,--skip-hash-verification,,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--repo-root,Path('.'),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--release-root,DEFAULT_RELEASE_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--registry-root,DEFAULT_REGISTRY_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--profile-dir,DEFAULT_PROFILE_DIR,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--curation-audit,DEFAULT_CURATION_AUDIT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--output-root,DEFAULT_OUTPUT_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--archive-path,DEFAULT_ARCHIVE_PATH,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--forecast-horizon-months,DEFAULT_FORECAST_HORIZON_MONTHS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--snapshot-release-lag-years,DEFAULT_SNAPSHOT_RELEASE_LAG_YEARS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--expected-tracts,EXPECTED_TRACTS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--expected-months,EXPECTED_MONTHS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--expected-enabled-datasets,EXPECTED_ENABLED_DATASETS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--expected-enabled-features,EXPECTED_ENABLED_FEATURES,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/02_materialize_present_prediction_v0.py,--expected-enabled-relations,EXPECTED_ENABLED_RELATIONS,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--repo-root,Path.cwd(),,'Repository root. Defaults to the current working directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--stage2-dir,Path('data/ville_ai_unified_484_v0_ugnnv2/materialized/present_prediction_v0'),,"'Stage 02 release directory, absolute or relative to --repo-root.'"
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--output-dir,Path('data/ville_ai_unified_484_v0_ugnnv2/model_inputs/v2_pluvial_drainage_graph_v0'),,"'Stage 03 output directory, absolute or relative to --repo-root.'"
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--history-length,12,,'Trailing monthly history length. Default: 12.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--knn-k,8,,'Incoming centroid-neighbour count per tract. Default: 8.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--random-seed,20260710,,'Deterministic random-placebo seed.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--random-swap-multiplier,20,,'Requested degree-preserving swaps per adjacency edge. Default: 20.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/03_build_v2_training_inputs.py,--minimum-shared-boundary-m,0.01,,'Minimum boundary length for rook adjacency. Default: 0.01 m.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/01_prepare_longitudinal_evolution.py,--repo-root,None,,'Repository root. Auto-discovered by default.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/01_prepare_longitudinal_evolution.py,--output-root,None,,'G2.2 information-enrichment workspace. Defaults to data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/01_prepare_longitudinal_evolution.py,--remote-sensing-release-lag-years,1,,'Years after a source year before annual remote-sensing values become causally available. Default: 1.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/01_prepare_longitudinal_evolution.py,--census-release-lag-years,2,,'Years after a census year before census values become causally available. Default: 2.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/01_prepare_longitudinal_evolution.py,--skip-source-hash-checks,,,'Debugging only. Do not use when sealing the G2.2 release.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/02_prepare_detailed_hydrology.py,--repo-root,Path('.'),,'Repository root. Default: current directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/02_prepare_detailed_hydrology.py,--output-root,WORKSPACE_ROOT,,"'G2.2 information-enrichment workspace, relative to repo root unless absolute.'"
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/02_prepare_detailed_hydrology.py,--block-size,512,,'Raster processing block size in cells. Default: 512.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/02_prepare_detailed_hydrology.py,--skip-source-hash-verification,,,'Diagnostic only. Do not use for a sealed release.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--repo-root,Path.cwd(),,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--release-root,DEFAULT_RELEASE_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--base-stage2-root,DEFAULT_BASE_STAGE2_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--base-model-input-root,DEFAULT_BASE_MODEL_INPUT_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--output-root,DEFAULT_OUTPUT_ROOT,,
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--skip-fixed-hash-checks,,,'Debugging only. Base audit hashes remain enforced.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03_build_v22_information_enrichment.py,--self-test,,,'Run lightweight in-memory contract tests and exit.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--repo-root,Path.cwd(),,'Repository root. Defaults to the current working directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--base-stage2-dir,DEFAULT_BASE_STAGE2_ROOT,,'Frozen present_prediction_v0 materialization directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--base-model-input-dir,DEFAULT_BASE_MODEL_INPUT_ROOT,,'Frozen G2.1 model-input directory containing spatial adjacency.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--v22-assembled-dir,DEFAULT_V22_ASSEMBLED_ROOT,,'Sealed Stage 03 assembled G2.2 release.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--output-dir,DEFAULT_OUTPUT_ROOT,,'Separate output directory for the containment audit.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--absolute-tolerance,0.0,,'Absolute numeric comparison tolerance. Default: exact equality.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--relative-tolerance,0.0,,'Relative numeric comparison tolerance. Default: exact equality.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/03b_validate_g21_containment_in_v22.py,--self-test,,,'Run internal comparison tests without reading repository data.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--repo-root,Path.cwd(),,'Repository root. Defaults to the current working directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--assembled-dir,DEFAULT_ASSEMBLED_ROOT,,'Sealed Stage 03 assembled release.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--containment-dir,DEFAULT_CONTAINMENT_ROOT,,'Stage 03b G2/G2.1 containment-validation release.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--g21-root,DEFAULT_G21_ROOT,,'Frozen G2.1 model-input release used for exact inherited channels.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--existing-g22-root,DEFAULT_EXISTING_G22_ROOT,,'Immutable Stage 04 v1.0.1 release used for native-enrichment parity.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--output-dir,DEFAULT_OUTPUT_ROOT,,'New immutable Stage 04 v1.1 model-input directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--history-length,12,,'Trailing history-context length. Default: 12 months.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--archive-path,None,,'Optional tar.gz path. No archive is created unless supplied.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--allow-missing-containment-audit,,,'Permit compilation without Stage 03b. Not recommended.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04_build_v22_model_inputs.py,--self-test,,,'Run in-memory contract tests and exit.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--repo-root,'.',,'Repository root. Defaults to the current directory.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--g21-root,str(DEFAULT_G21_ROOT),,"'Frozen G2.1 model-input root, relative to --repo-root unless absolute.'"
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--g22-root,str(DEFAULT_G22_ROOT),,'Sealed G2.2 Stage 04 model-input root.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--old-g22-root,str(DEFAULT_OLD_G22_ROOT),,'Immutable Stage 04 v1.0.1 root used for native-statistics parity.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--containment-root,str(DEFAULT_CONTAINMENT_ROOT),,'Stage 03b containment-validation root.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--g22-builder,str(DEFAULT_G22_BUILDER),,'Path to the sealed Stage 04 G2.2 builder source.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--output-root,str(DEFAULT_OUTPUT_ROOT),,'Separate Stage 04b analysis output root.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--absolute-tolerance,0.0,,'Absolute tolerance for floating tensor comparisons. Default: 0.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--relative-tolerance,0.0,,'Relative tolerance for floating tensor comparisons. Default: 0.'
+preprocessing/data/ville_ai_unified_484_v0_ugnnv2/v22_information_enrichment/04b_validate_g21_tensor_equivalence_in_v22.py,--overwrite-analysis,,,'Replace only the Stage 04b analysis release if it already exists.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/06_build_h3_weather_conditioned_candidate_v2.py,--root,None,,'Repository root. Auto-detected when omitted.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/06_build_h3_weather_conditioned_candidate_v2.py,--assigned-requests,None,,f'Override the frozen-v1 spatially assigned H3 request table. Default: {V1_ASSIGNED_REL}'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/06_build_h3_weather_conditioned_candidate_v2.py,--era5-root,None,,f'Override ERA5-Land raw root. Default: {ERA5_RAW_REL}'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/06_build_h3_weather_conditioned_candidate_v2.py,--forensic-output,None,,f'Override forensic output dir. Default: {FORENSIC_OUT_REL}'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/06_build_h3_weather_conditioned_candidate_v2.py,--candidate-output,None,,f'Override candidate output dir. Default: {CANDIDATE_OUT_REL}'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/06_build_h3_weather_conditioned_candidate_v2.py,--skip-raw-311-hash-check,,,'Skip hashing the 753 MB raw 311 file against frozen v1 provenance. Not recommended for the canonical build.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/07_audit_h3_weather_conditioned_candidate_v2.py,--root,None,,'Repository root. Auto-detected when omitted.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/07_audit_h3_weather_conditioned_candidate_v2.py,--output,None,,f'Audit output directory. Default: {AUDIT_OUT_REL}'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/07_audit_h3_weather_conditioned_candidate_v2.py,--temperature-tolerance-c,1e-06,,'Maximum absolute difference allowed between forensic and independently recomputed exact t2m values. Default: 1e-6 C.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/08_freeze_h3_weather_conditioned_target_v2.py,--root,None,,'Repository root. Auto-detected when omitted.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/08_freeze_h3_weather_conditioned_target_v2.py,--output,None,,f'Frozen output directory. Default: {FROZEN_DIR_REL}'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/09_build_h3_weather_conditioned_history_v2.py,--root,None,,'Repository root. Auto-detected when omitted.'
+preprocessing/urban_graph_benchmark/scripts/multihazard_targets/09_build_h3_weather_conditioned_history_v2.py,--output,None,,f'Output directory. Default: {H3_V2_HISTORY_REL}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a0_naive_temporal.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a0_naive_temporal.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a0_naive_temporal.py,--split-scheme,DEFAULT_SPLIT_SCHEME,,f'Split scheme to evaluate. Default: {DEFAULT_SPLIT_SCHEME}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a1_svi_direct_ranking.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a1_svi_direct_ranking.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a1_svi_direct_ranking.py,--split-scheme,DEFAULT_SPLIT_SCHEME,,f'Split scheme to evaluate. Default: {DEFAULT_SPLIT_SCHEME}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a2_calibrated_svi.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a2_calibrated_svi.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a2_calibrated_svi.py,--split-scheme,DEFAULT_SPLIT_SCHEME,,f'Split scheme to evaluate. Default: {DEFAULT_SPLIT_SCHEME}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a2_calibrated_svi.py,--ridge-alpha,RIDGE_ALPHA_DEFAULT,,f'Ridge penalty. Default: {RIDGE_ALPHA_DEFAULT}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a2_calibrated_svi.py,--primary-only,,,"'Evaluate only primary continuous SVI scores, excluding rank/class diagnostics.'"
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--split-scheme,DEFAULT_SPLIT_SCHEME,,f'Split scheme to evaluate. Default: {DEFAULT_SPLIT_SCHEME}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--ridge-alphas,"','.join((str(x) for x in DEFAULT_RIDGE_ALPHAS))",,"'Comma-separated ridge alphas. Default: 0.1,1.0,10.0'"
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--no-sklearn-models,,,'Disable optional scikit-learn random forest / gradient boosting models.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--no-random-forest,,,'Disable optional random forest diagnostic model.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--no-diagnostic-svi-sets,,,'Disable diagnostic SVI-expanded feature sets that include rank/class SVI encodings.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity.py,--hgb-grid,'small',,'HistGradientBoosting Poisson grid size. Default: small.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--split-scheme,DEFAULT_SPLIT_SCHEME,,f'Split scheme to evaluate. Default: {DEFAULT_SPLIT_SCHEME}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--ridge-alphas,"','.join((str(x) for x in DEFAULT_RIDGE_ALPHAS))",,"'Comma-separated ridge alphas. Default: 0.1,1.0,10.0'"
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--no-sklearn-models,,,'Disable optional scikit-learn random forest / gradient boosting models.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--no-random-forest,,,'Disable optional random forest diagnostic model.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--no-diagnostic-svi-sets,,,'Disable diagnostic SVI-expanded feature sets that include rank/class SVI encodings.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/baselines/a3_tabular_feature_parity_spatial_block.py,--hgb-grid,'small',,'HistGradientBoosting Poisson grid size. Default: small.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/build_splits.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/build_splits.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/build_tract_month_panel.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/build_tract_month_panel.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/inventory.py,--config,DEFAULT_CONFIG_PATH,,f'Config path. Default: {DEFAULT_CONFIG_PATH}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/inventory.py,--repo-root,None,,'Repository root. Defaults to automatic detection.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/data/inventory.py,--sample-rows,DEFAULT_SAMPLE_ROWS,,f'Rows to sample from tabular files. Default: {DEFAULT_SAMPLE_ROWS}'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--config,DEFAULT_CONFIG_PATH,,'Benchmark config path.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--repo-root,None,,'Repository root. Defaults to current working directory.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--output-suffix,None,,'Optional suffix for graph output directory.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--feature-regimes,"','.join(DEFAULT_FEATURE_REGIMES)",,"'Comma-separated feature regimes, e.g. all_forecasting,lagged_reporting,no_target_history.'"
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--split-schemes,"','.join(DEFAULT_SPLIT_SCHEMES)",,'Comma-separated split schemes for masks and audits.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--spatial-knn-k,8,,'Number of nearest tract neighbors.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--spatial-weighting,'rbf',,'Spatial edge weighting scheme.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--include-knn-edges,True,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--no-knn-edges,,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--include-adjacency-edges,False,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--include-temporal-lag1,True,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--no-temporal-lag1,,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--include-temporal-lag12,True,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--no-temporal-lag12,,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--include-random-placebo,True,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--no-random-placebo,,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--tract-geometry-path,None,,'Optional tract geometry file for adjacency edges.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--tract-geometry-id-col,None,,'Optional tract id column in geometry file.'
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--random-seed,RANDOM_SEED,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--generate-diagnostic-plots,True,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--no-diagnostic-plots,,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--plot-format,'png',,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--strict-leakage,True,,
+preprocessing/urban_graph_benchmark/src/ville_hgnn/graphs/build_tract_month_graph.py,--no-strict-leakage,,,

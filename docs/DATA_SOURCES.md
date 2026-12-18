@@ -1,0 +1,43 @@
+# Data sources
+
+MUNERA-GT uses a fixed cohort of 484 Montréal **census tracts** and monthly observations. The links below identify the public datasets relevant to the scientific model. Dataset pages may have been updated since the original research downloads; they do not necessarily identify the exact archived files used in training.
+
+## Census, geography and municipal observations
+
+| Source | Role in the study | Public source | Link status |
+|---|---|---|---|
+| Statistics Canada 2021 Census Profile | Population, housing, socioeconomic and commuting features | [2021 Census Profile downloads](https://www150.statcan.gc.ca/n1/en/catalogue/98-401-X2021012) | Product identified |
+| Statistics Canada census-tract boundaries and historical census series | Census tract geometry, tract IDs and longitudinal demographic features | [2021 Census Tract Boundary Files](https://www150.statcan.gc.ca/n1/en/catalogue/92-168-X2021001) · [Digital census-tract boundary layer](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer/11) · [Statistics Canada geography catalogue](https://www150.statcan.gc.ca/n1/pub/92-196-x/92-196-x2021001-eng.htm) | Census-tract sources identified; exact historical census releases and harmonization procedure are not pinned here |
+| Ville de Montréal 311 requests | H1 drainage-request target, H3 winter-service requests and prior municipal activity | [311 dataset](https://www.donneesquebec.ca/recherche/dataset/vmtl-requete-311) · [311 observations, 2022 onward (CSV)](https://donnees.montreal.ca/dataset/5866f832-676d-4b07-be6a-e99c21eb17e4/resource/2cfa0e06-9be4-49a6-b7f1-ee9f2363a872/download/requetes311.csv) | Official dataset and current resource identified; exact original snapshot not pinned |
+| Ville de Montréal catchbasins (*puisards*) | Catchbasin counts, density and distance | [Puisards d'égouts dataset](https://donneesquebec.ca/recherche/dataset/vmtl-puisards-egouts) · [CSV resource](https://donnees.montreal.ca/dataset/dd268424-b6c0-49fa-b112-2adbbb01a762/resource/39316ed3-0060-4975-ae82-482919dcc7c3/download/ego_puisard_p.csv) | Official resource identified; original snapshot not pinned |
+| Montréal runoff-storage depressions (*cuvettes*) | Depression areas, depths, intersection statistics and shared-depression graph relation | [Cuvettes de rétention d'eau de ruissellement](https://www.donneesquebec.ca/recherche/dataset/vmtl-cuvettes-retention-eau-ruissellement) · [2021 GeoJSON](https://donnees.montreal.ca/fr/dataset/f1341a6b-3741-47d8-9dfd-a8e68e0f88b5/resource/1e558f13-6532-4bcc-95fc-457643eda6f9/download/cuvettes-retention-eau-ruissellement-2021.geojson) | Official 2021 dataset identified; local version/geometry processing not pinned |
+| Montréal wastewater overflow events | H2 rain-related overflow days and wastewater history | [Débordements dataset (annual records)](https://www.donneesquebec.ca/recherche/dataset/vmtl-debordement) · [2025 CSV](https://donnees.montreal.ca/dataset/17ec5343-6d39-45b8-9ce1-e76843daaaa4/resource/84cea13d-89b0-4c17-b0cf-1a812f402ba3/download/debordement_2025.csv) | Official daily-duration series, with earlier annual files; source warns that 2024 data were corrected in March 2026 |
+| Montréal wastewater overflow structures | Spatial assignment of overflow sites to tracts | [Ouvrages de surverse dataset](https://www.donneesquebec.ca/recherche/dataset/vmtl-ouvrage-surverse) · [Structure CSV](https://donnees.montreal.ca/fr/dataset/fb9955aa-7d12-4382-a908-2cc12413470f/resource/d72ebb4b-fb22-4bc9-a572-f677cefaa34c/download/ouvrages-surverses.csv) | Official location/structure data identified; original join procedure not pinned |
+
+## Physical environment and remote sensing
+
+| Source | Model inputs or upstream calculations | Official public source | Link status |
+|---|---|---|---|
+| Québec BDZI flood zones | Mapped flood exposure and distance to mapped zones | [BDZI dataset](https://www.donneesquebec.ca/recherche/dataset/base-de-donnees-des-zones-inondables) · [GPKG resource](https://www.donneesquebec.ca/recherche/dataset/base-de-donnees-des-zones-inondables/resource/0e018f97-decb-42f5-b208-b0fd1a84077b) | Dataset identified; original extraction/version not pinned |
+| JRC Global Surface Water v1.4 | Surface-water occurrence, permanent-water fraction and distance to water | [Direct access](https://global-surface-water.appspot.com/download) · [Earth Engine catalog](https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater) | Named product |
+| MRNF LiDAR terrain and canopy | Elevation, slope, canopy height, depression routing, D8 direction/accumulation | [Québec LiDAR-derived products](https://www.donneesquebec.ca/recherche/dataset/produits-derives-de-base-du-lidar) | Dataset family; tile IDs and processing parameters not pinned here |
+| INSPQ canopy mapping | Canopy cover and reference canopy layers | [Canopée des six RMR du Québec 2022](https://www.donneesquebec.ca/recherche/dataset/canopee-des-six-rmr-du-quebec) · [Montréal vector resource](https://www.donneesquebec.ca/recherche/dataset/canopee-des-six-rmr-du-quebec/resource/95bc3a15-bad9-46b4-b4f2-8000a391d770) | Official INSPQ product identified; verify correspondence to original canopy feature inputs |
+| INSPQ urban heat classification | Static heat-class and heat-area features | [Urban heat-island data, 2020–2022](https://www.donneesquebec.ca/recherche/dataset/ilots-de-chaleur-fraicheur-urbains-et-ecarts-de-temperature-relatifs-2020-2022) · [INSPQ explanation](https://www.inspq.qc.ca/changements-climatiques/actions/ilots-chaleur/cartographie-ilots-de-chaleur-urbains) | Official product identified; exact version used by the feature builder not pinned |
+| Landsat Collection 2 Level 2 | NDVI, NDBI, land-surface temperature and vegetation/built-cover indicators | [Landsat 5](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2) · [Landsat 7](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LE07_C02_T1_L2) · [Landsat 8](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) · [Landsat 9](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2) | Public collections; scenes, windows and filters not pinned |
+| GHSL GHS-BUILT-S R2023A | Built-up fraction and longitudinal changes | [GHS-BUILT-S](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php) | Named product |
+| NRCan National Hydro Network | Water features and watercourse distance | [NRCan hydrographic networks](https://natural-resources.canada.ca/science-data/data-analysis/geospatial-data-tools-services/hydrographic-networks) | Dataset family; work units not identified |
+
+**Derived features are not separate government datasets.** NDVI and NDBI are calculated from satellite bands; D8 flow accumulation and terrain depression depths from elevation data; and flood-zone/canopy fractions from spatial overlays. The complete raw-data reconstruction has not been verified end to end.
+
+## Weather and hazard inputs
+
+| Source | Model inputs | Official public source | Link status |
+|---|---|---|---|
+| Copernicus ERA5-Land | Historical temperature, precipitation, snow, soil moisture, runoff and derived rolling weather features; also H3 weather conditioning | [ERA5-Land hourly](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) · [Hourly time series](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries) | Named product; original acquisition requests and date ranges not pinned |
+| Québec SOMAEU reporting guidance | Context and definitions for sewer-overflow monitoring; not a replacement for the Montréal event records above | [Québec overflows and diversions](https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/eau/potable-usees-pluviales/eaux-usees/installations-municipales-commerciales-institutionnelles/reseaux-egout-debordements-derivations/comprendre) · [SOMAEU reporting guide](https://cdn-contenu.quebec.ca/cdn-contenu/environnement/eaux-usees/installations-municipales/systeme-somaeu/somaeu-guide-utilisateur-rapports-operationnels.pdf) | Methodological documentation |
+
+## Reconstruction boundaries
+
+The original model input uses 445 current values with corresponding observation indicators, and 137 historical values over 12 months. Feature order is given in [`FEATURE_DICTIONARY.csv`](FEATURE_DICTIONARY.csv). The graph uses census-tract adjacency, potential terrain-based surface flow and shared depressions. It is **not** an underground sewer-network model.
+
+The links identify published source products, not a complete version-locked reproduction of the original data acquisition and preprocessing pipeline.

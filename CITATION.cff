@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite MUNERA-GT and its associated manuscript."
+title: "MUNERA-GT: A Multi-Hazard Spatiotemporal Learning Framework for Anticipating Urban Service Demand"
+type: software
+authors:
+  - family-names: Roch
+    given-names: Timothy
+    affiliation: "Université de Montréal"
+    email: timothy.roch@umontreal.ca
+  - family-names: "Martinez Garcia"
+    given-names: "Claudia Icela"
+    affiliation: "HEC Montréal"
+    email: claudia-icela.martinez-garcia@hec.ca
+  - family-names: Lamothe
+    given-names: Maxime
+    affiliation: "Polytechnique Montréal"
+    email: maxime.lamothe@polymtl.ca
+license: MIT
+preferred-citation:
+  type: article
+  title: "MUNERA-GT: A Multi-Hazard Spatiotemporal Learning Framework for Anticipating Urban Service Demand"
+  authors:
+    - family-names: Roch
+      given-names: Timothy
+    - family-names: "Martinez Garcia"
+      given-names: "Claudia Icela"
+    - family-names: Lamothe
+      given-names: Maxime
+  year: 2026
